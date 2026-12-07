@@ -15,7 +15,7 @@ npm start                   # http://localhost:3001
 | Variable | Description |
 | --- | --- |
 | `OPENAI_API_KEY` | OpenAI API key (never committed) |
-| `OPENAI_MODEL` | Model id, e.g. `gpt-6.2-sol` |
+| `OPENAI_MODEL` | Model id, e.g. `gpt-6-luna` |
 | `PORT` | Optional, default `3001` |
 
 An assignment-level `.env` overrides the shared `week-1/.env`.

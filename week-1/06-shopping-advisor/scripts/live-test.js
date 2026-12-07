@@ -26,7 +26,7 @@ const cases = [
   { name: "What is an operating system?", expected: "Direct LLM answer (no tools)", path, expectStatus: 200,
     body: { prompt: "What is an operating system?" }, check: (t) => /operating system/i.test(t) },
   { name: "Unknown product", expected: "Not in catalogue; no invented price", path, expectStatus: 200,
-    body: { prompt: "How much is the HP Spectre x360 in your store?" }, check: (t) => /(not|don['’]t|do not)[^.]*(carry|catalog|stock|have|available|sell)/i.test(t) },
+    body: { prompt: "How much is the HP Spectre x360 in your store?" }, check: (t) => /(not|isn['’]t|don['’]t|do not)[^.]*(carry|catalog|stock|have|available|sell)/i.test(t) },
   { name: "Empty prompt", expected: "HTTP 400", path, expectStatus: 400, body: { prompt: "" } },
 ];
 

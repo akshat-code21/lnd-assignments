@@ -1,20 +1,20 @@
 # Assignment 05 — AI Smart Expense Assistant — Live Test Results
 
-- Run at: 2026-12-07T06:33:27.409Z
-- Model: `gpt-6.2-sol`
+- Run at: 2026-12-07T06:41:07.759Z
+- Model: `gpt-6-luna`
 - Automated checks passed: **9/9** (HTTP status plus deterministic content checks where defined).
 - AI wording varies between runs; the responses below are copied verbatim from this run.
 
 | # | Scenario | Expected | HTTP | Content check | Time |
 | --- | --- | --- | --- | --- | ---: |
-| 1 | How much have I spent? | INR 13,500 | 200 ✅ | ✅ | 4.5s |
-| 2 | How much did I spend on food? | INR 2,200 | 200 ✅ | ✅ | 4.4s |
-| 3 | Which category is highest? | Shopping | 200 ✅ | ✅ | 4.4s |
-| 4 | How much budget remains? | INR 6,500 | 200 ✅ | ✅ | 4.5s |
-| 5 | Can I spend another INR 8,000? | Exceeds budget by INR 1,500 | 200 ✅ | ✅ | 4.7s |
-| 6 | How can I reduce expenses? | Suggestions grounded in breakdown | 200 ✅ | ✅ | 5.5s |
-| 7 | How much did I spend on rent? | No recorded category | 200 ✅ | ✅ | 5.0s |
-| 8 | Combined: highest category and budget left | Shopping INR 5,500; INR 6,500 left | 200 ✅ | ✅ | 5.5s |
+| 1 | How much have I spent? | INR 13,500 | 200 ✅ | ✅ | 4.7s |
+| 2 | How much did I spend on food? | INR 2,200 | 200 ✅ | ✅ | 5.7s |
+| 3 | Which category is highest? | Shopping | 200 ✅ | ✅ | 4.8s |
+| 4 | How much budget remains? | INR 6,500 | 200 ✅ | ✅ | 4.3s |
+| 5 | Can I spend another INR 8,000? | Exceeds budget by INR 1,500 | 200 ✅ | ✅ | 5.0s |
+| 6 | How can I reduce expenses? | Suggestions grounded in breakdown | 200 ✅ | ✅ | 5.2s |
+| 7 | How much did I spend on rent? | No recorded category | 200 ✅ | ✅ | 4.4s |
+| 8 | Combined: highest category and budget left | Shopping INR 5,500; INR 6,500 left | 200 ✅ | ✅ | 4.4s |
 | 9 | Empty prompt | HTTP 400 | 400 ✅ | — | 0.0s |
 
 ## 1. How much have I spent?
@@ -33,7 +33,7 @@
 
 ```json
 {
-  "response": "You’ve spent INR 13,500 this month across 10 transactions."
+  "response": "You’ve spent INR 13,500 across 10 transactions this month."
 }
 ```
 
@@ -60,7 +60,7 @@
 
 ```json
 {
-  "response": "You spent INR 2,200 on food this month across 3 transactions."
+  "response": "You spent INR 2,200 on food across 3 transactions."
 }
 ```
 
@@ -87,7 +87,7 @@
 
 ```json
 {
-  "response": "Shopping was your highest spending category this month at INR 5,500, accounting for 40.7% of your total spending."
+  "response": "Shopping is the highest category, at INR 5,500."
 }
 ```
 
@@ -114,7 +114,7 @@
 
 ```json
 {
-  "response": "You have INR 6,500 left in your monthly budget. You’ve spent INR 13,500 out of INR 20,000."
+  "response": "You have INR 6,500 remaining in your monthly budget."
 }
 ```
 
@@ -141,7 +141,7 @@
 
 ```json
 {
-  "response": "Not within this month’s budget. You have INR 6,500 left, so spending another INR 8,000 would put you INR 1,500 over budget."
+  "response": "No. Your remaining budget is INR 6,500, so spending another INR 8,000 would exceed your budget by INR 1,500."
 }
 ```
 
@@ -168,7 +168,7 @@
 
 ```json
 {
-  "response": "This month, you spent INR 13,500. Shopping was your largest expense at INR 5,500, followed by food and entertainment at INR 2,200 each.\n\nStart with shopping: review your purchases for anything nonessential and defer those buys. If you want to cut further, swap a paid outing for a free one or replace a takeout meal with a meal at home."
+  "response": "Facts: You’ve spent INR 13,500; shopping is the largest category at INR 5,500 (40.7%). Entertainment and food are INR 2,200 each, while travel and utilities are INR 1,800 each.\n\nSuggestion: Start by setting a shopping limit and delaying nonessential purchases. You could also review entertainment and food spending for optional costs, since they’re the next-largest categories."
 }
 ```
 
@@ -195,7 +195,7 @@
 
 ```json
 {
-  "response": "There are no expenses recorded under rent this month. The recorded categories are food, travel, shopping, entertainment, and utilities."
+  "response": "No expenses are recorded under rent. Recorded categories are food, travel, shopping, entertainment, and utilities."
 }
 ```
 
@@ -222,7 +222,7 @@
 
 ```json
 {
-  "response": "Shopping is your biggest expense at INR 5,500, accounting for 40.7% of your spending this month. You have INR 6,500 left in your monthly budget of INR 20,000."
+  "response": "You’re spending the most on shopping: INR 5,500. Your budget has INR 6,500 left."
 }
 ```
 

@@ -37,7 +37,7 @@ npm run test:live    # live acceptance tests against OpenAI/Tavily (uses credits
 
 Each live run writes `test-results/RESULTS.md` with every request, the HTTP status, the verbatim response and the **server terminal log** (actual tool executions). These reports take the place of screenshots; add Postman screenshots if your submission needs them.
 
-Last live run: `gpt-6.2-sol`, **52/52** automated checks passed. AI wording varies between runs.
+Last live run: `gpt-6-luna` (OpenAI's newest low-cost tier), **52/52** automated checks passed. AI wording varies between runs.
 
 ## Common conventions
 

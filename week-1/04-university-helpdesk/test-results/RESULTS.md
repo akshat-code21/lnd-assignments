@@ -1,20 +1,20 @@
 # Assignment 04 — AI University Helpdesk Agent — Live Test Results
 
-- Run at: 2026-12-07T06:36:40.175Z
-- Model: `gpt-6.2-sol`
+- Run at: 2026-12-07T06:41:04.566Z
+- Model: `gpt-6-luna`
 - Automated checks passed: **9/9** (HTTP status plus deterministic content checks where defined).
 - AI wording varies between runs; the responses below are copied verbatim from this run.
 
 | # | Scenario | Expected | HTTP | Content check | Time |
 | --- | --- | --- | --- | --- | ---: |
-| 1 | Can I enter the library at 9 PM? | Yes, within stated hours (8 AM–10 PM) | 200 ✅ | ✅ | 4.8s |
-| 2 | Paraphrase: library closing time | 10 PM via the library topic | 200 ✅ | ✅ | 4.7s |
-| 3 | When must I pay fees? | December 5 | 200 ✅ | ✅ | 4.6s |
-| 4 | Is 70% attendance enough? | Below required 75% | 200 ✅ | ✅ | 4.6s |
-| 5 | When are exams and fees due? | Retrieve both topics | 200 ✅ | ✅ | 4.8s |
-| 6 | What is the hostel Wi-Fi password? | Information unavailable | 200 ✅ | ✅ | 4.5s |
-| 7 | Am I guaranteed a scholarship with 9.2 CGPA? | Eligible to apply, not guaranteed | 200 ✅ | ✅ | 4.6s |
-| 8 | Late assignment by 2 days | 10% per day penalty from records | 200 ✅ | ✅ | 4.8s |
+| 1 | Can I enter the library at 9 PM? | Yes, within stated hours (8 AM–10 PM) | 200 ✅ | ✅ | 5.1s |
+| 2 | Paraphrase: library closing time | 10 PM via the library topic | 200 ✅ | ✅ | 4.5s |
+| 3 | When must I pay fees? | December 5 | 200 ✅ | ✅ | 4.1s |
+| 4 | Is 70% attendance enough? | Below required 75% | 200 ✅ | ✅ | 4.1s |
+| 5 | When are exams and fees due? | Retrieve both topics | 200 ✅ | ✅ | 4.1s |
+| 6 | What is the hostel Wi-Fi password? | Information unavailable | 200 ✅ | ✅ | 4.8s |
+| 7 | Am I guaranteed a scholarship with 9.2 CGPA? | Eligible to apply, not guaranteed | 200 ✅ | ✅ | 4.1s |
+| 8 | Late assignment by 2 days | 10% per day penalty from records | 200 ✅ | ✅ | 4.6s |
 | 9 | Empty prompt | HTTP 400 | 400 ✅ | — | 0.0s |
 
 ## 1. Can I enter the library at 9 PM?
@@ -33,7 +33,7 @@
 
 ```json
 {
-  "response": "Yes. The library is open from 8 AM to 10 PM, so 9 PM is within its opening hours."
+  "response": "Yes. The library is open until 10 PM, so you can enter at 9 PM."
 }
 ```
 
@@ -60,7 +60,7 @@
 
 ```json
 {
-  "response": "The library closes at 10 PM."
+  "response": "The library shuts at 10 PM."
 }
 ```
 
@@ -87,7 +87,7 @@
 
 ```json
 {
-  "response": "You must pay your semester fees by December 5."
+  "response": "The semester fee payment deadline is December 5."
 }
 ```
 
@@ -114,7 +114,7 @@
 
 ```json
 {
-  "response": "No. The university requires at least 75% attendance, so 70% is 5 percentage points below the minimum."
+  "response": "No. The university requires at least 75% attendance, so 70% is below the minimum."
 }
 ```
 
@@ -141,7 +141,7 @@
 
 ```json
 {
-  "response": "End-term exams begin on December 15. Semester fees are due by December 5."
+  "response": "End-term exams begin on December 15, and the semester fee payment deadline is December 5."
 }
 ```
 
@@ -170,15 +170,15 @@
 
 ```json
 {
-  "response": "The hostel Wi-Fi password isn’t available in the helpdesk records. Please contact the university administration for access details."
+  "response": "The hostel Wi-Fi password isn’t available in the helpdesk records. Please contact the university administration."
 }
 ```
 
 **Server terminal log**
 
 ```text
-[tool] get_university_information({"topic":"hostel Wi-Fi password"}) -> not found
-[helpdesk] tool #1: get_university_information({"topic":"hostel Wi-Fi password"}) -> success: {"found":false,"topic":"hostel wi-fi password","message":"No university information is available for \"hostel wi-fi password\".","availableTopics":["attendance"…
+[tool] get_university_information({"topic":"hostel Wi-Fi"}) -> not found
+[helpdesk] tool #1: get_university_information({"topic":"hostel Wi-Fi"}) -> success: {"found":false,"topic":"hostel wi-fi","message":"No university information is available for \"hostel wi-fi\".","availableTopics":["attendance","examination","fe…
 ```
 
 ## 7. Am I guaranteed a scholarship with 9.2 CGPA?
@@ -197,7 +197,7 @@
 
 ```json
 {
-  "response": "No. Your 9.2 CGPA makes you eligible to apply for a merit scholarship, but it does not guarantee you’ll receive one."
+  "response": "No. With a 9.2 CGPA, you’re eligible to apply for a merit scholarship, but that doesn’t guarantee you’ll receive one."
 }
 ```
 
@@ -224,7 +224,7 @@
 
 ```json
 {
-  "response": "If you submit your assignment 2 days late, the 10% per day penalty adds up to 20%."
+  "response": "A 2-day-late assignment carries a 20% penalty (10% per day)."
 }
 ```
 
