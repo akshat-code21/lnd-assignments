@@ -1,0 +1,18 @@
+{
+  "name": "week-1",
+  "private": true,
+  "type": "module",
+  "description": "AI Engineering Week 1 assignments (OpenAI + LangChain + Tavily)",
+  "workspaces": [
+    "01-customer-support",
+    "02-interview-evaluator",
+    "03-career-research",
+    "04-university-helpdesk",
+    "05-expense-assistant",
+    "06-shopping-advisor"
+  ],
+  "scripts": {
+    "test": "npm test --workspaces",
+    "test:live": "npm run test:live --workspaces"
+  }
+}
