@@ -35,7 +35,7 @@ npm test             # offline unit/route tests for all six (no API calls, no co
 npm run test:live    # live acceptance tests against OpenAI/Tavily (uses credits)
 ```
 
-Each live run writes `test-results/RESULTS.md` with every request, the HTTP status, the verbatim response and the **server terminal log** (actual tool executions). These reports take the place of screenshots; add Postman screenshots if your submission needs them.
+Each live run writes `test-results/RESULTS.md` with every request, the HTTP status, the verbatim response and the **server terminal log** (actual tool executions). These reports take the place of screenshots. For Postman screenshots, import the ready-made collection in [`postman/`](postman/) and run `npm run start:all`; see [postman/README.md](postman/README.md). Postman screenshots of every request are in [`screenshots/`](screenshots/), in one folder per assignment and numbered in collection order.
 
 Last live run: `gpt-6-luna` (OpenAI's newest low-cost tier), **52/52** automated checks passed. AI wording varies between runs.
 
